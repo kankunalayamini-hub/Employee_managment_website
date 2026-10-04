@@ -1,0 +1,45 @@
+{% extends "app/base.html" %}
+
+{% load static %}
+{% block body_block %}
+<h1 style = 'text-align: center;margin:30px'>All Employees</h1>
+<div class="container">
+    
+    <div class="table-responsive">
+    <table border='4px;' class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Emp Name</th>
+                <th>Emp ID</th>
+                <th>Designation</th>
+                <th>Date Of Joining</th>
+                <th>Package</th>
+                <th>Experience</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in e %}
+            <tr>
+                <td>{{i.ename}}</td>
+                <td>{{i.emp_id}}</td>
+                <td>{{i.designation}}</td>
+                <td>{{i.date}}</td>
+                <td>{{i.package}}</td>
+                <td>{{i.experience}}</td>
+                <td><button class ='btn btn-primary m-2'><a href="/update/{{i.id}}" style="color:white;text-decoration: none;">Update emp</a></button><button class ='btn btn-danger m-2'><a href="/delete/{{i.id}}" style="color:white;text-decoration: none;">Delete Emp</a></button></td>
+            </tr>
+            {%endfor%}
+        </tbody>
+
+
+    </table></div></br>
+</div>
+<div class="container mt-5 justity-content-center">
+    <button class="btn-style m-3"><a href="{% url 'download_csv' %}" style="color:white;text-decoration: none;">Download Data</a></button>
+    <button class ='btn-style btn-primary m-3'><a href="{% url 'form' %}" style="color:white;text-decoration: none;">Add Employee</a></button>
+    <button class="btn-style m-3"><a href="{% url 'hr_manage' %}" style="color:white;text-decoration: none;">Back to Hr_manage</a></button>
+
+</div>
+    
+{%endblock%}

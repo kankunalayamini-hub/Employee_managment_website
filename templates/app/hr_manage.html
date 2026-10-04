@@ -1,0 +1,32 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% block body_block %}
+<div class="">
+    <div class="d-flex flex-row flex-wrap justify-content-center mt-4">
+        <div class="card m-2 col-lg-6" style="width: 18rem;">
+            <img src="{% static 'images/add_employee.png' %}" class="card-img" alt="...">
+            <div class="card-body">
+                <button class ='btn-style mt-5 m-4'><a href="{% url 'form' %}" style="color:white;text-decoration: none;">Add Employee</a></button>
+
+            </div>
+        </div>
+        <div class="card m-2 col-lg-6" style="width: 18rem;">
+            <img src="{% static 'images/view_employee.png' %}" class="card-img" alt="...">
+            <div class="card-body">
+                <button class ='btn-style mt-5 m-4 text-white'><a href="{% url 'table' %}" style="color:white;text-decoration: none;">View Employee</a></button>
+            </div>
+        </div>
+        <div class="card m-2" style="width: 18rem;">
+            <img src="{% static 'images/latest_news.png' %}" class="card-img" alt="...">
+            <div class="card-body">
+                <button class ='btn-style mt-5 m-4'><a href="{% url 'latest_news' %}" style="color:white;text-decoration: none;">Add Latest News</a></button>
+            </div>
+        </div>
+         <div class="card m-2" style="width: 18rem;">
+            <img src="{% static 'images/calender_employee.png' %}" class="card-img" alt="...">
+            <div class="card-body">
+                <button class ='btn-style mt-5 m-4'><a href="{% url 'calender' %}" style="color:white;text-decoration: none;">Add Calender</a></button>
+            </div>
+        </div>
+    </div>
+{% endblock %}

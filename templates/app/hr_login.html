@@ -1,0 +1,13 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% block body_block %}
+<center>
+<h4 class="mt-5">HR MANAGE REQUIRED LOGIN TO ENTER HIS SECTION</h4>
+<form method="POST">
+    {% csrf_token %}
+    {{f.as_p}}
+    <button class='btn btn-primary'>Login</button>
+</form>
+</center>
+<div class="container"><p class="text-end pr-5">* After login redirect to HR Section.</p></div>
+{% endblock %}

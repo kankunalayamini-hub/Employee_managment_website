@@ -1,0 +1,14 @@
+{% extends "app/base.html" %}
+{% load static %}
+{% block body_block %}
+<center>
+    <h2 style="text-align: center;text-decoration: double;" class="m-3">Add Employee</h2>
+<div class="d-flex justify-content-center">
+   <form method="post" class=form-control mb-3>
+    {%csrf_token%}
+    {{f.as_p}}
+    <button type="submit" class="btn-style">Submit</button>
+</form>
+</div>
+</center>
+{% endblock %}

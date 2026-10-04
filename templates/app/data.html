@@ -1,0 +1,21 @@
+{% extends "app/base.html" %}
+
+{% load static %}
+{% block body_block %}
+<center>
+    <div class="container">
+    <h2>Update The Data</h2>
+    <form method="POST">
+        {%csrf_token%}
+        Ename: <input type="text" name="ename" value="{{f.ename}}"></br>
+        EMP_ID: <input type="number" name="emp_id" value="{{f.emp_id}}"></br>
+        Designation: <input type="text" name="designation" value="{{f.designation}}"></br>
+        Date: <input type="date" name="date" value="{{ f.date|date:'Y-m-d' }}"></br>
+        Package: <input type="number" name="package" value="{{f.package}}"></br>
+        Experience: <input type="number" name="experience" value="{{f.experience}}"></br>
+        <button>submit</button>
+
+    </form>
+</div>
+</center>
+{%endblock%}
